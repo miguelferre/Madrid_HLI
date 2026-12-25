@@ -12,6 +12,12 @@ $body-color: #1f2937;
 $body-bg: #fafaf7;
 $link-color: #2c7a4b;
 
+// Los avisos y el código usan la paleta del informe, no la del tema base
+$callout-color-tip: #2c7a4b;
+$callout-color-note: #64748b;
+$code-color: #1f2937;
+$code-bg: #eef1ec;
+
 // Bordes y sombras suaves
 $border-radius: 6px;
 $border-radius-lg: 10px;
@@ -26,6 +32,78 @@ body {
 
 h1, h2, h3 {
   letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+p, li, figcaption {
+  text-wrap: pretty;
+}
+
+// Medida de lectura: el texto no pasa de unos 85 caracteres; figuras, tarjetas y tablas usan todo el ancho
+main p,
+main > section li,
+main section > ul,
+main .callout-body-container {
+  max-width: 46rem;
+}
+main .callout {
+  max-width: 50rem;
+}
+main .grid p {
+  max-width: none;
+}
+main.content {
+  max-width: 60rem;
+  font-size: 1.03rem;
+  line-height: 1.62;
+}
+
+// Portada
+#title-block-header {
+  margin: 1.2rem 0 2.2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid $primary;
+
+  .title {
+    font-size: clamp(2rem, 1.3rem + 2.4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  .subtitle {
+    font-size: 1.2rem;
+    line-height: 1.4;
+    color: #4b5563;
+    margin: 0.5rem 0 1.2rem;
+    max-width: none;
+    text-wrap: balance;
+  }
+  .quarto-title-meta-heading {
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: #4b5563;
+    opacity: 1;
+  }
+}
+
+// Secciones: la primera línea de cada capítulo separa; los apartados no necesitan raya
+main section.level1 > h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-top: 4rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid #d8ddd5;
+}
+main > section.level1:first-of-type > h1 {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+main section.level2 > h2 {
+  font-size: 1.35rem;
+  margin-top: 2.4rem;
+  margin-bottom: 0.8rem;
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
 // Tarjetas KPI tipo "stat"
@@ -39,25 +117,74 @@ h1, h2, h3 {
 // Números grandes inline (sin anchor link de heading)
 .stat-number {
   display: block;
-  font-size: 2.4rem;
+  font-size: 3rem;
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   color: $primary;
-  margin: 0.4rem 0 0.3rem;
+  margin: 0.2rem 0 0.5rem;
 }
 
 .grid .g-col-4.text-center {
   background: white;
   border: 1px solid #e5e7eb;
   border-radius: $border-radius-lg;
-  padding: 1.4rem 1rem;
+  padding: 1.4rem 1.2rem;
   box-shadow: 0 1px 3px rgba(0,0,0,0.04);
 }
 .grid .g-col-4.text-center p {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   color: #4b5563;
   line-height: 1.45;
+  text-wrap: balance;
+}
+main .grid {
+  margin: 1.8rem 0;
+}
+
+// Mapas interactivos: la tarjeta entera lleva al mapa
+.recursos .g-col-6 {
+  position: relative;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: $border-radius-lg;
+  padding: 1.1rem 1.3rem 1.2rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    border-color: $primary;
+    box-shadow: 0 3px 10px rgba(31, 41, 55, 0.08);
+  }
+  p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #4b5563;
+  }
+  p:first-child {
+    margin-bottom: 0.3rem;
+    font-size: 1.05rem;
+  }
+  a {
+    text-decoration: none;
+  }
+  a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: $border-radius-lg;
+  }
+  a:focus-visible {
+    outline: none !important;
+  }
+  a:focus-visible::after {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
 }
 
 // Callouts más limpios
@@ -66,9 +193,52 @@ h1, h2, h3 {
 }
 
 // Pie de figura
-.figure-caption, .quarto-figure-caption {
-  color: #6b7280;
-  font-size: 0.9rem;
+main figcaption,
+main .quarto-float-caption {
+  color: #4b5563;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  max-width: 46rem;
+  margin-top: 0.7rem;
+}
+main .quarto-float,
+main .quarto-figure {
+  margin: 1.6rem 0;
+}
+main figure img {
+  border-radius: $border-radius;
+}
+
+// Tablas: cabecera marcada, cifras alineadas y aire entre filas
+main table.table {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  margin: 1.6rem 0;
+
+  > thead > tr > th {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #4b5563;
+    vertical-align: bottom;
+    border-bottom: 2px solid $primary;
+  }
+  > tbody {
+    border-top: 0;
+  }
+  > :not(caption) > * > * {
+    padding: 0.65rem 0.8rem;
+  }
+  > :not(caption) > * > :first-child {
+    padding-left: 0.2rem;
+  }
+  // Las cifras alineadas a la derecha no se parten
+  td[style*="right"] {
+    white-space: nowrap;
+  }
+  > tbody > tr:last-child > td {
+    border-bottom: 1px solid #c9d1c6;
+  }
 }
 
 // Bloques de código más legibles
@@ -80,22 +250,95 @@ pre.sourceCode {
 // TOC sticky
 #TOC {
   font-size: 0.92rem;
+
+  > ul li > a {
+    padding-top: 0.28rem;
+    padding-bottom: 0.28rem;
+  }
+  .nav-link.active {
+    font-weight: 600;
+  }
 }
 
 // Móvil: tarjetas de cifras a ancho completo y tablas con desplazamiento propio,
 // para que la página no se maquete a 700 px en una pantalla de 390.
+// Contraste mínimo de 4,5 en avisos, metadatos y código, y foco visible con el teclado
+main div.callout .callout-body {
+  opacity: 1;
+}
+main .callout a {
+  color: #236640;
+}
+#title-block-header .quarto-title-meta-heading {
+  color: #4b5563;
+  opacity: 1 !important;
+}
+code span.st { color: #1b6f33; }
+code span.at { color: #556200; }
+main .btn:focus-visible,
+main .dropdown-toggle:focus-visible,
+main a:focus-visible,
+main summary:focus-visible {
+  outline: 2px solid $primary;
+  outline-offset: 3px;
+}
+
+// En tableta y móvil, las tablas anchas se desplazan dentro de su caja
+@media (max-width: 991.98px) {
+  main table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
 @media (max-width: 767.98px) {
+  #title-block-header {
+    margin: 0.2rem 0 1.5rem;
+    padding-bottom: 1rem;
+
+    .title {
+      font-size: 1.6rem;
+    }
+    .subtitle {
+      font-size: 1.05rem;
+      margin-bottom: 0.8rem;
+    }
+  }
   .grid .g-col-4.text-center,
   .grid .g-col-6 {
     grid-column: 1 / -1;
   }
   .grid {
-    row-gap: 0.8rem;
+    row-gap: 0.7rem;
   }
-  main table {
-    display: block;
-    max-width: 100%;
-    overflow-x: auto;
+  // La cifra a la izquierda y su explicación al lado: las tres caben en una pantalla
+  .grid .g-col-4.text-center {
+    display: grid;
+    grid-template-columns: 7.2rem 1fr;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.9rem 1.1rem;
+    text-align: left !important;
+  }
+  .stat-number {
+    font-size: 2.3rem;
+    margin: 0;
+  }
+  .grid .g-col-4.text-center p:first-child {
+    line-height: 1;
+  }
+  main section.level1 > h1 {
+    font-size: 1.7rem;
+    margin-top: 3rem;
+  }
+  // Las columnas de texto no se aplastan: la tabla se desplaza dentro de su caja
+  main table.table td:not([style*="right"]):not(:first-child) {
+    min-width: 9rem;
+  }
+  // En pantalla estrecha las figuras usan todo el ancho
+  main figure img {
+    width: 100% !important;
   }
   main,
   main p,

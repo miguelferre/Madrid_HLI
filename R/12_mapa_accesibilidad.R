@@ -73,23 +73,32 @@ cat("✓ outputs/figures/07_acc_5min.png\n")
 cat("✓ outputs/figures/08_acc_15min.png\n")
 
 # Lámina dual con caption y subtítulo común
-panel_acc <- (p5 + theme(plot.subtitle = element_blank()) |
-              p15 + theme(plot.subtitle = element_blank())) +
+# (cada mapa va a la mitad de ancho: letra mayor y leyenda en el hueco del mapa)
+en_panel <- theme(
+  plot.subtitle          = element_blank(),
+  plot.title             = element_text(face = "bold", size = 18, color = "#1f2937"),
+  legend.title           = element_text(size = 14, margin = margin(b = 9)),
+  legend.text            = element_text(size = 13),
+  legend.position        = "inside",
+  legend.position.inside = c(0.02, 0.02),
+  legend.justification   = c(0, 0)
+)
+panel_acc <- ((p5 + en_panel) | (p15 + en_panel)) +
   plot_annotation(
     title = "Madrid · Accesibilidad peatonal a parques de ≥ 1 ha",
     subtitle = "Calculada sobre la red real de calles con dodgr (perfil peatonal a 4,8 km/h)",
     caption = "Datos: OSM (Geofabrik) · Ayto. de Madrid · Análisis: Miguel Ferreiro García",
     theme = theme(
       plot.background = element_rect(fill = "#fafaf7", color = NA),
-      plot.title      = element_text(face = "bold", size = 17, color = "#1f2937", hjust = 0.5),
-      plot.subtitle   = element_text(size = 11, color = "#4b5563", hjust = 0.5,
+      plot.title      = element_text(face = "bold", size = 23, color = "#1f2937", hjust = 0.5),
+      plot.subtitle   = element_text(size = 14, color = "#4b5563", hjust = 0.5,
                                       margin = margin(b = 8)),
-      plot.caption    = element_text(size = 8, color = "#6b7280", hjust = 0.5,
+      plot.caption    = element_text(size = 11.5, color = "#4b5563", hjust = 0.5,
                                       margin = margin(t = 10))
     )
   )
 ggsave("outputs/figures/09_panel_accesibilidad.png", panel_acc,
-       width = 14, height = 8, dpi = 220, bg = "#fafaf7")
+       width = 14, height = 9, dpi = 200, bg = "#fafaf7")
 cat("✓ outputs/figures/09_panel_accesibilidad.png\n")
 
 # --- Mapa interactivo ---------------------------------------------------------

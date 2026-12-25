@@ -104,11 +104,11 @@ scatter <- ggplot(df, aes(renta_neta_persona, HLI)) +
   geom_vline(xintercept = mediana_renta, linetype = "dashed", color = "grey55") +
   geom_smooth(method = "lm", se = TRUE, color = "#374151",
               fill = "grey85", linewidth = 0.5, alpha = 0.4) +
-  geom_point(aes(color = cuadrante), size = 2.4, alpha = 0.85) +
+  geom_point(aes(color = cuadrante), size = 3, alpha = 0.85) +
   ggrepel::geom_label_repel(
     data = etiquetar,
     aes(label = NOMBRE, color = cuadrante),
-    size = 3, fontface = "bold",
+    size = 4.2, fontface = "bold", show.legend = FALSE,
     label.size = 0.15, label.padding = unit(0.18, "lines"),
     fill = alpha("white", 0.92),
     segment.color = "grey45", segment.size = 0.3,
@@ -125,7 +125,7 @@ scatter <- ggplot(df, aes(renta_neta_persona, HLI)) +
   labs(
     title    = "El HLI no compra con dinero",
     subtitle = sprintf(
-      "Correlación Pearson: %.2f · Spearman: %.2f · n = %d barrios. Las dotaciones de\nbarrio (mercados, polideportivos, parques) se concentran en el sur obrero",
+      "Correlación Pearson: %.2f · Spearman: %.2f · n = %d barrios.\nLa relación es débil. Por distrito, Carabanchel y Retiro quedan arriba.",
       cor(df$HLI, df$renta_neta_persona),
       cor(df$HLI, df$renta_neta_persona, method = "spearman"),
       nrow(df)),
@@ -134,13 +134,15 @@ scatter <- ggplot(df, aes(renta_neta_persona, HLI)) +
     color = NULL,
     caption = "Líneas a trazos: medianas. Banda gris: regresión lineal con IC95."
   ) +
-  theme_minimal(base_family = "sans", base_size = 11) +
+  theme_minimal(base_family = "sans", base_size = 14) +
   theme(
-    plot.title    = element_text(face = "bold", size = 16, color = "#1f2937"),
-    plot.subtitle = element_text(size = 10, color = "#4b5563",
+    plot.title    = element_text(face = "bold", size = 21, color = "#1f2937"),
+    plot.subtitle = element_text(size = 13.5, color = "#4b5563",
                                   margin = margin(b = 14), lineheight = 1.2),
-    plot.caption  = element_text(size = 8, color = "#6b7280", hjust = 0),
-    legend.position = "top", legend.text = element_text(size = 9),
+    plot.caption  = element_text(size = 11, color = "#4b5563", hjust = 0),
+    legend.position = "top", legend.justification = "left", legend.text = element_text(size = 12),
+    plot.title.position = "plot", plot.caption.position = "plot",
+    plot.margin = margin(14, 16, 12, 14),
     panel.grid.minor = element_blank(),
     plot.background  = element_rect(fill = "#fafaf7", color = NA)
   )
@@ -170,10 +172,10 @@ mini_choropleth <- function(data, var, paleta, titulo, leyenda,
     labs(title = titulo) +
     theme_void(base_family = "sans") +
     theme(
-      plot.title       = element_text(face = "bold", size = 13, color = "#1f2937",
+      plot.title       = element_text(face = "bold", size = 17, color = "#1f2937",
                                        hjust = 0.5, margin = margin(b = 6)),
-      legend.title     = element_text(size = 9),
-      legend.text      = element_text(size = 8),
+      legend.title     = element_text(size = 13, margin = margin(b = 8)),
+      legend.text      = element_text(size = 12),
       plot.background  = element_rect(fill = "#fafaf7", color = NA),
       plot.margin      = margin(8, 8, 8, 8)
     )
@@ -187,15 +189,15 @@ p_renta <- mini_choropleth(hli, "renta_neta_persona", paleta_renta,  "Renta neta
 panel <- (p_hli | p_renta) +
   plot_annotation(
     title = "Madrid · HLI y renta no van de la mano",
-    subtitle = sprintf("Correlación Pearson %.2f. El sur obrero domina el HLI; el norte rico domina la renta.",
+    subtitle = sprintf("Correlación Pearson %.2f: negativa, pero débil. Carabanchel y Retiro, los distritos con mejor HLI medio.",
                        cor(df$HLI, df$renta_neta_persona)),
     caption = "Datos: OpenStreetMap (ODbL) · INE Atlas Distribución Renta Hogares 2023 · Ayuntamiento de Madrid · Análisis: Miguel Ferreiro García",
     theme = theme(
       plot.background = element_rect(fill = "#fafaf7", color = NA),
-      plot.title      = element_text(face = "bold", size = 17, color = "#1f2937", hjust = 0.5),
-      plot.subtitle   = element_text(size = 11, color = "#4b5563", hjust = 0.5,
+      plot.title      = element_text(face = "bold", size = 22, color = "#1f2937", hjust = 0.5),
+      plot.subtitle   = element_text(size = 14, color = "#4b5563", hjust = 0.5,
                                       margin = margin(b = 8)),
-      plot.caption    = element_text(size = 8, color = "#6b7280", hjust = 0.5,
+      plot.caption    = element_text(size = 11, color = "#4b5563", hjust = 0.5,
                                       margin = margin(t = 10))
     )
   )

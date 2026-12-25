@@ -196,7 +196,7 @@ ui <- page_navbar(
         "Comparamos cómo se distribuye la oferta urbana saludable según la renta del barrio. ",
         "El ", tags$strong("HLI v1"), " mide densidad bruta de POIs y % parques: tiene una ",
         tags$strong("correlación negativa con renta (Pearson −0,26)"), " — ",
-        "los barrios obreros del sur están mejor dotados que los ricos del norte. ",
+        "aunque débil: por distrito, Carabanchel y Retiro quedan arriba, y Salamanca, Chamartín y Moncloa en la mitad baja. ",
         "El ", tags$strong("Score 3-30-300"), " mide cumplimiento simultáneo de tres reglas urbanísticas",
         " (árboles, canopy, accesibilidad a parque): la correlación con renta cae a casi cero (",
         tags$strong("−0,04"), ") porque cada componente capta una dimensión distinta y se compensan. ",

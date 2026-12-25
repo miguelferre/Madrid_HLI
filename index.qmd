@@ -72,12 +72,12 @@ correlación HLI ↔ renta (Pearson)
 ::: {.g-col-4 .text-center}
 [**6 %**]{.stat-number}
 
-nodos que cumplen las tres reglas 3-30-300 en el barrio mediano
+nodos que cumplen las tres reglas [3-30-300]{.text-nowrap} en el barrio mediano
 :::
 :::
 
 ::: {.callout-tip appearance="simple"}
-**Hallazgo central.** El HLI v1 (densidad de equipamientos saludables, parques y fast food invertido) correlaciona **negativamente** con la renta: el sur obrero domina el ranking, el norte rico cae al fondo. La regla 3-30-300 combinada **borra esa correlación** (Pearson −0,04) — cada componente capta una dimensión distinta y se compensan.
+**Hallazgo central.** El HLI v1 (densidad de equipamientos saludables, parques y fast food invertido) correlaciona **negativamente** con la renta, aunque poco: por distrito, Carabanchel y Retiro quedan arriba, y Salamanca, Chamartín y Moncloa en la mitad baja. La regla 3-30-300 combinada **borra esa correlación** (Pearson −0,04) — cada componente capta una dimensión distinta y se compensan.
 :::
 
 # 1 · Marco metodológico
@@ -125,6 +125,7 @@ El análisis se hace sobre el **término municipal de Madrid** (604 km²), desag
 #| label: fig-mapa-base
 #| fig-cap: "Madrid municipio: 21 distritos y 131 barrios. Fuente: Ayuntamiento de Madrid · Geoportal IDEAM (CC BY 4.0)."
 #| echo: false
+#| out-width: "74%"
 
 knitr::include_graphics("outputs/figures/01_distritos_barrios.png")
 ```
@@ -191,7 +192,7 @@ Sobre la red de calles del extracto Geofabrik (152 K segmentos, 605 K vértices)
 knitr::include_graphics("outputs/figures/09_panel_accesibilidad.png")
 ```
 
-El patrón es **inverso al esperado**: los barrios obreros del sur están mejor servidos por parques grandes que los barrios ricos del norte. Comillas (Carabanchel) cumple la regla 300 m en el **100 %** de sus nodos a 15 min; Castellana (Salamanca) solo en el **47 %**.
+El patrón es **inverso al esperado**, aunque débil: a más renta, algo menos de acceso a un parque grande a 5 min (Pearson −0,24). Comillas (Carabanchel) cumple la regla 300 m en el **100 %** de sus nodos a 15 min; Castellana (Salamanca) solo en el **47 %**.
 
 # 4 · Healthy Living Index {#sec-hli}
 
@@ -210,6 +211,7 @@ Cada indicador se normaliza al rango [0, 1] usando rango robusto (percentiles 5�
 #| label: fig-hli
 #| fig-cap: "Healthy Living Index por barrio. Aparecen rotulados los **5 barrios con mayor HLI** (en tonos naranja: Comillas, Abrantes, Chopera, Marroquina, Pacífico) y los **5 con menor HLI** (en azul oscuro: Sol, Lista, Argüelles, Cortes, Colina)."
 #| echo: false
+#| out-width: "74%"
 
 knitr::include_graphics("outputs/figures/03_hli_choropleth.png")
 ```
@@ -225,7 +227,7 @@ knitr::include_graphics("outputs/figures/03_hli_choropleth.png")
 knitr::include_graphics("outputs/figures/05_hli_vs_renta.png")
 ```
 
-El **HLI correlaciona negativamente con la renta** (Pearson **−0,26**, Spearman −0,25). Los barrios con mejor dotación pública para una vida saludable se concentran en el **sur obrero** (Carabanchel, Usera, Puente de Vallecas); los barrios de mayor renta del **norte** (Salamanca, Chamartín, Moncloa) caen al fondo del ranking.
+El **HLI correlaciona negativamente con la renta** (Pearson **−0,26**, Spearman −0,25). Por distrito, los puestos medios más altos son los de **Carabanchel** y **Retiro**; Salamanca, Chamartín y Moncloa quedan en la mitad baja.
 
 Cruzando los 131 barrios por cuadrantes (HLI por encima/debajo de la mediana, renta neta por encima/debajo de la mediana):
 
@@ -276,18 +278,19 @@ Hemos evaluado las tres reglas sobre **605 K nodos del callejero** de Madrid:
 
 ```{r regla-panel}
 #| label: fig-3-30-300
-#| fig-cap: "Las tres reglas y el score combinado por barrio. Madrid suspende: en el barrio mediano, solo el 6 % de los nodos cumple las tres a la vez."
+#| fig-cap: "Las tres reglas y el score combinado por barrio. Madrid suspende: en el barrio mediano, solo el 6 % de los nodos cumple las tres a la vez."
 #| echo: false
+#| out-width: "92%"
 
 knitr::include_graphics("outputs/figures/14_panel_3_30_300.png")
 ```
 
 | Regla | % nodos ciudad | Mediana barrios | Mejor | Peor |
-|---|---:|---:|---|---|
-| 3 — ≥3 árboles 50 m | 64,0 % | 87,7 % | Castellana, Hellín, Lista (100 %) | El Pardo (3,1 %), Aeropuerto (5,7 %) |
-| 30 — ≥30 % canopy 250 m | 26,7 % | 12,5 % | Casa de Campo (90 %), Los Jerónimos (88 %) | Sol, Justicia, Goya, Castellana y otros (0 %) |
-| 300 — parque ≥1 ha ≤5 min | — | 34,2 % | Horcajo (89 %), Pavones (75 %) | Chopera, Castellana, Gaztambide, Valderrivas (0 %) |
-| **Score combinado** | — | **6 %** | **Atalaya** 60 %, **Marroquina** 48 % | 40 barrios (0 %) |
+|-----------------|--------:|--------:|--------------------|------------------------|
+| 3 — ≥3 árboles 50 m | 64,0 % | 87,7 % | Castellana, Hellín, Lista (100 %) | El Pardo (3,1 %), Aeropuerto (5,7 %) |
+| 30 — ≥30 % canopy 250 m | 26,7 % | 12,5 % | Casa de Campo (90 %), Los Jerónimos (88 %) | Sol, Justicia, Goya, Castellana y otros (0 %) |
+| 300 — parque ≥1 ha ≤5 min | — | 34,2 % | Horcajo (89 %), Pavones (75 %) | Chopera, Castellana, Gaztambide, Valderrivas (0 %) |
+| **Score combinado** | — | **6 %** | **Atalaya** 60 %, **Marroquina** 48 % | 40 barrios (0 %) |
 
 ::: {.callout-tip}
 **Tensión Salamanca.** Castellana, Goya y Lista alcanzan el **100 %** en regla 3 (alineaciones viarias densas de árboles inventariados) pero **0 %** en regla 30: los árboles individuales de viario no llegan al 30 % de cubierta continua según ESA WorldCover. El estándar 3-30-300 está diseñado precisamente para detectar esta diferencia entre "hay árboles" y "hay barrio verde".
@@ -309,7 +312,7 @@ El **score combinado 3-30-300 borra la correlación con renta** (Pearson **−0,
 | Regla 30 (≥30 % canopy 250 m) | +0,13 |
 | Regla 300 (parque ≥1 ha 5 min) | −0,24 |
 
-Cada componente capta una dimensión distinta y se compensan: la regla 3 (alineación viario) favorece a los barrios densos del centro; la regla 30 (canopy continuo) favorece zonas periféricas con grandes parques; la regla 300 reproduce el patrón sur-rico-mejor del HLI.
+Cada componente capta una dimensión distinta y se compensan: la regla 3 (alineación viario) favorece a los barrios densos del centro; la regla 30 (canopy continuo) favorece zonas periféricas con grandes parques; la regla 300 repite el patrón del HLI: correlación negativa con la renta.
 
 # 7 · Recursos interactivos {#sec-recursos}
 
@@ -317,7 +320,7 @@ Cada componente capta una dimensión distinta y se compensan: la regla 3 (alinea
 
 Los cuatro mapas Leaflet reproducen las capas anteriores con popups y filtros:
 
-::: {.grid}
+::: {.grid .recursos}
 ::: {.g-col-6}
 **[Ranking HLI por barrio](outputs/maps/03_hli_interactivo.html)**
 

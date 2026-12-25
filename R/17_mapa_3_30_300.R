@@ -78,10 +78,17 @@ ggsave("outputs/figures/13_score_3_30_300.png", ps,   width = 10, height = 10, d
 cat("✓ outputs/figures/10_regla_3.png · 11_regla_30.png · 12_regla_300.png · 13_score_3_30_300.png\n")
 
 # Lámina 4 paneles
-panel <- ((p3   + theme(plot.subtitle = element_blank())) |
-          (p30  + theme(plot.subtitle = element_blank()))) /
-        ((p300 + theme(plot.subtitle = element_blank())) |
-          (ps   + theme(plot.subtitle = element_blank()))) +
+# En la lámina cada mapa va a la mitad de ancho: letra mayor y leyenda en el hueco del mapa
+en_panel <- theme(
+  plot.subtitle          = element_blank(),
+  plot.title             = element_text(face = "bold", size = 22, color = "#1f2937"),
+  legend.title           = element_text(size = 16, margin = margin(b = 10)),
+  legend.text            = element_text(size = 15),
+  legend.position        = "inside",
+  legend.position.inside = c(0.02, 0.02),
+  legend.justification   = c(0, 0)
+)
+panel <- ((p3 + en_panel) | (p30 + en_panel)) / ((p300 + en_panel) | (ps + en_panel)) +
   plot_annotation(
     title = "Madrid · Regla 3-30-300 (Konijnendijk) · barrio a barrio",
     subtitle = paste("3 árboles a 50 m  ·  30 % canopy a 250 m  ·  parque ≥ 1 ha a 5 min  ·  score combinado",
@@ -89,15 +96,15 @@ panel <- ((p3   + theme(plot.subtitle = element_blank())) |
     caption = "Datos: Ayto. de Madrid (arbolado) · ESA WorldCover 2021 · OSM · Análisis: Miguel Ferreiro García",
     theme = theme(
       plot.background = element_rect(fill = "#fafaf7", color = NA),
-      plot.title      = element_text(face = "bold", size = 17, color = "#1f2937", hjust = 0.5),
-      plot.subtitle   = element_text(size = 11, color = "#4b5563", hjust = 0.5,
+      plot.title      = element_text(face = "bold", size = 28, color = "#1f2937", hjust = 0.5),
+      plot.subtitle   = element_text(size = 17, color = "#4b5563", hjust = 0.5,
                                       margin = margin(b = 8)),
-      plot.caption    = element_text(size = 8, color = "#6b7280", hjust = 0.5,
+      plot.caption    = element_text(size = 14, color = "#4b5563", hjust = 0.5,
                                       margin = margin(t = 10))
     )
   )
 ggsave("outputs/figures/14_panel_3_30_300.png", panel,
-       width = 16, height = 16, dpi = 220, bg = "#fafaf7")
+       width = 16, height = 18.4, dpi = 150, bg = "#fafaf7")
 cat("✓ outputs/figures/14_panel_3_30_300.png\n")
 
 # --- Mapa interactivo ---------------------------------------------------------

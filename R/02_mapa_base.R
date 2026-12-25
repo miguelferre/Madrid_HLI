@@ -12,6 +12,7 @@ suppressPackageStartupMessages({
   library(leaflet)
   library(htmlwidgets)
   library(MetBrewer)
+  library(ggrepel)
 })
 
 source("R/utils.R")
@@ -41,10 +42,13 @@ mapa_static <- ggplot() +
           fill = NA, color = "grey20", linewidth = 0.5) +
   geom_sf(data = municipio,
           fill = NA, color = "black", linewidth = 0.9) +
-  geom_sf_text(data = distrito_labels,
-               aes(label = NOMBRE),
-               size = 2.7, color = "grey10",
-               fontface = "bold", check_overlap = TRUE) +
+  # Con halo blanco y sin solaparse: antes se perdían rótulos en la almendra central
+  ggrepel::geom_text_repel(data = distrito_labels,
+               aes(label = NOMBRE, geometry = geom), stat = "sf_coordinates",
+               size = 4.1, color = "grey10", fontface = "bold",
+               bg.color = "white", bg.r = 0.16, box.padding = 0.12,
+               point.size = NA, min.segment.length = 0.6, segment.color = "grey30",
+               force = 0.6, max.overlaps = Inf, seed = 42) +
   scale_fill_manual(values = unname(paleta), guide = "none") +
   labs(
     title = "Madrid · 21 distritos, 131 barrios",
@@ -53,15 +57,15 @@ mapa_static <- ggplot() +
   ) +
   theme_void(base_family = "sans") +
   theme(
-    plot.title    = element_text(face = "bold", size = 16, color = "#1f2937"),
-    plot.subtitle = element_text(size = 11, color = "#4b5563", margin = margin(b = 12)),
-    plot.caption  = element_text(size = 8, color = "#6b7280", hjust = 0, margin = margin(t = 12)),
+    plot.title    = element_text(face = "bold", size = 22, color = "#1f2937"),
+    plot.subtitle = element_text(size = 14, color = "#4b5563", margin = margin(t = 5, b = 4)),
+    plot.caption  = element_text(size = 11, color = "#4b5563", hjust = 0, margin = margin(t = 4)),
     plot.margin   = margin(15, 15, 15, 15),
     plot.background = element_rect(fill = "#fafaf7", color = NA)
   )
 
 ggsave("outputs/figures/01_distritos_barrios.png",
-       mapa_static, width = 10, height = 10, dpi = 220, bg = "#fafaf7")
+       mapa_static, width = 10, height = 11.4, dpi = 200, bg = "#fafaf7")
 
 cat("✓ Mapa estático guardado: outputs/figures/01_distritos_barrios.png\n")
 

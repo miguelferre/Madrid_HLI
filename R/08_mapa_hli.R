@@ -69,7 +69,7 @@ mapa_static <- ggplot() +
     aes(label = etiqueta, geometry = geom,
         color = rol),
     stat = "sf_coordinates",
-    size = 2.6, fontface = "bold",
+    size = 4.1, fontface = "bold",
     label.size = 0.15, label.r = unit(0.15, "lines"),
     label.padding = unit(0.18, "lines"),
     fill = alpha("white", 0.92),
@@ -82,8 +82,8 @@ mapa_static <- ggplot() +
     name   = "HLI",
     limits = c(0, 1),
     breaks = seq(0, 1, 0.2),
-    guide  = guide_colorbar(barheight = unit(8, "lines"),
-                            barwidth  = unit(0.5, "lines"),
+    guide  = guide_colorbar(barheight = unit(11, "lines"),
+                            barwidth  = unit(0.8, "lines"),
                             ticks.colour = NA, frame.colour = NA)
   ) +
   scale_color_manual(values = c(top = "#0f5132", bot = "#842029"), guide = "none") +
@@ -94,17 +94,20 @@ mapa_static <- ggplot() +
   ) +
   theme_void(base_family = "sans") +
   theme(
-    plot.title       = element_text(face = "bold", size = 17, color = "#1f2937"),
-    plot.subtitle    = element_text(size = 11, color = "#4b5563", margin = margin(b = 12)),
-    plot.caption     = element_text(size = 8,  color = "#6b7280", hjust = 0, margin = margin(t = 12)),
+    legend.position        = "inside",
+    legend.position.inside = c(0.02, 0.04),
+    legend.justification   = c(0, 0),
+    plot.title       = element_text(face = "bold", size = 22, color = "#1f2937"),
+    plot.subtitle    = element_text(size = 13.5, color = "#4b5563", margin = margin(t = 5, b = 4)),
+    plot.caption     = element_text(size = 10.5, color = "#4b5563", hjust = 0, margin = margin(t = 4)),
     plot.background  = element_rect(fill = "#fafaf7", color = NA),
-    legend.title     = element_text(face = "bold", size = 10),
-    legend.text      = element_text(size = 9),
+    legend.title     = element_text(face = "bold", size = 14, margin = margin(b = 9)),
+    legend.text      = element_text(size = 12.5),
     plot.margin      = margin(15, 15, 15, 15)
   )
 
 ggsave("outputs/figures/03_hli_choropleth.png", mapa_static,
-       width = 11, height = 11, dpi = 220, bg = "#fafaf7")
+       width = 10, height = 11.4, dpi = 200, bg = "#fafaf7")
 
 cat("✓ Lámina estática guardada: outputs/figures/03_hli_choropleth.png\n")
 
