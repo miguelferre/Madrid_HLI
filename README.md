@@ -31,7 +31,7 @@ El **HLI correlaciona negativamente con la renta** en Madrid (Pearson −0,26; S
 
 ### Hallazgo complementario · 3-30-300
 
-Al evaluar la **regla 3-30-300** sobre los 605 K nodos del callejero, Madrid suspende: **solo el 9 % mediano** de los barrios cumple las tres reglas a la vez. La descomposición es reveladora:
+Al evaluar la **regla 3-30-300** sobre los 605 K nodos del callejero, Madrid suspende: en el barrio mediano, **solo el 6 %** de los nodos del callejero cumple las tres reglas a la vez. La descomposición es reveladora:
 
 - **Regla 3** (≥ 3 árboles a 50 m) → 64 % a nivel ciudad. Se cumple casi en todas partes salvo Casa de Campo, Aeropuerto y El Pardo (zonas no urbanizadas con bosque no inventariado individualmente).
 - **Regla 30** (≥ 30 % canopy en 250 m) → solo 27 % de los nodos. **Toda Salamanca, Centro y Retiro caen a 0 %** porque los árboles viario de alineación, aunque numerosos, no llegan al 30 % de cubierta continua.
@@ -114,7 +114,6 @@ Requisitos:
 - R 4.5+
 - Rtools 4.5 (Windows)
 - Quarto 1.9+
-- Una API key gratuita de [MapTiler](https://www.maptiler.com/) en `.Renviron` como `MAPTILER_API_KEY=...`
 
 ```r
 # Restaurar el entorno exacto
@@ -151,11 +150,11 @@ quarto::quarto_render("index.qmd")
 | Cartografía secciones censales | INE — Cartografía Digitalizada 2024 | Reutilización libre |
 | Arbolado urbano | Ayuntamiento de Madrid (datos.madrid.es, dataset 300761) | CC BY 4.0 |
 | Cubierta arbórea | ESA WorldCover 2021 v200 (10 m) | CC BY 4.0 |
-| Basemaps | MapTiler | API key personal |
+| Mapa base | IGN, Mapa Base de España (WMTS) | CC BY 4.0 scne.es |
 
 ## Autor
 
-**Miguel Ferreiro García** — proyecto inicialmente desarrollado en un curso de SIG con R, refactorizado en 2026.
+[**Miguel Ferreiro García**](https://miguelferre.github.io/) — proyecto inicialmente desarrollado en un curso de SIG con R, refactorizado en 2026.
 
 ## Licencia
 

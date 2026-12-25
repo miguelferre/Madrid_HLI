@@ -233,6 +233,8 @@ ui <- page_navbar(
   ),
 
   nav_spacer(),
+  nav_item(tags$a(href = "https://miguelferre.github.io/",
+                    "Miguel Ferreiro García", target = "_blank")),
   nav_item(tags$a(href = "https://github.com/miguelferre/Madrid_HLI",
                     "GitHub", target = "_blank"))
 )
@@ -298,7 +300,16 @@ server <- function(input, output, session) {
     )
 
     leaflet(options = leafletOptions(minZoom = 10, maxZoom = 16)) |>
-      addProviderTiles(providers$CartoDB.Positron) |>
+      # Mapa Base de España del IGN (WMTS, sin clave). Misma URL que R/utils.R.
+      addTiles(
+        urlTemplate = paste0(
+          "https://www.ign.es/wmts/ign-base?layer=IGNBase-gris&style=default",
+          "&tilematrixset=GoogleMapsCompatible&Service=WMTS&Request=GetTile",
+          "&Version=1.0.0&Format=image/jpeg&TileMatrix={z}&TileCol={x}&TileRow={y}"),
+        attribution = paste0(
+          'Mapa base: <a href="https://www.scne.es/">CC BY 4.0 scne.es</a> | ',
+          'Datos: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>')
+      ) |>
       addPolygons(data = df,
                   fillColor = pal(df[[input$var]]),
                   fillOpacity = 0.85,

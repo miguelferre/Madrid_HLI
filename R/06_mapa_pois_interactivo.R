@@ -1,7 +1,7 @@
 #' Mapa interactivo filtrable de los POIs OSM (validación visual).
 #'
 #' Carga las 4 capas de POIs (`data/processed/osm_*.gpkg`) y las representa
-#' sobre el municipio con CartoDB Positron. Cada subtag (`tipo`) es una
+#' sobre el municipio con IGN gris. Cada subtag (`tipo`) es una
 #' capa independiente, toggleable, con color distinto, popup `name + tipo`
 #' y buscador por nombre.
 #'
@@ -79,14 +79,14 @@ mapa <- leaflet(
   options = leafletOptions(zoomControl = TRUE, minZoom = 10, maxZoom = 18)
 ) |>
   addTiles(
-    urlTemplate = basemap_tiles("positron"),
+    urlTemplate = basemap_tiles("gris"),
     attribution = attrib_maptiler,
-    group = "CartoDB Positron"
+    group = "IGN gris"
   ) |>
   addTiles(
-    urlTemplate = basemap_tiles("voyager"),
+    urlTemplate = basemap_tiles("color"),
     attribution = attrib_maptiler,
-    group = "CartoDB Voyager"
+    group = "IGN color"
   ) |>
   addPolygons(
     data = municipio, fill = FALSE, color = "black",
@@ -200,7 +200,7 @@ if (length(todos) > 0) {
 
 mapa <- mapa |>
   addLayersControl(
-    baseGroups    = c("CartoDB Positron", "CartoDB Voyager"),
+    baseGroups    = c("IGN gris", "IGN color"),
     overlayGroups = overlay_groups,
     options = layersControlOptions(collapsed = FALSE)
   ) |>

@@ -3,7 +3,7 @@
 #' Lámina (PNG): coroplético del HLI con etiquetas en top 5 / bottom 5
 #' y destacados narrativos (Sol como caso extremo de fast food).
 #'
-#' Mapa interactivo (HTML): CartoDB Positron con tooltip que muestra
+#' Mapa interactivo (HTML): IGN gris con tooltip que muestra
 #' los cuatro componentes y el ranking, capas alternativas para cada
 #' indicador y leyenda continua.
 #'
@@ -166,12 +166,12 @@ mk_layer <- function(map, valor, group, paleta_opt, lim = NULL, fmt = "%.1f", un
 
 mapa <- leaflet(options = leafletOptions(zoomControl = TRUE,
                                           minZoom = 10, maxZoom = 16)) |>
-  addTiles(urlTemplate = basemap_tiles("positron"),
+  addTiles(urlTemplate = basemap_tiles("gris"),
             attribution = attrib_maptiler,
-            group = "CartoDB Positron") |>
-  addTiles(urlTemplate = basemap_tiles("voyager"),
+            group = "IGN gris") |>
+  addTiles(urlTemplate = basemap_tiles("color"),
             attribution = attrib_maptiler,
-            group = "CartoDB Voyager") |>
+            group = "IGN color") |>
   addPolygons(
     data = hli_geo,
     fillColor = paleta_leaflet(hli_geo$HLI), fillOpacity = 0.85,
@@ -206,7 +206,7 @@ mapa <- leaflet(options = leafletOptions(zoomControl = TRUE,
     opacity = 1, bins = 5
   ) |>
   addLayersControl(
-    baseGroups = c("CartoDB Positron", "CartoDB Voyager"),
+    baseGroups = c("IGN gris", "IGN color"),
     overlayGroups = c("HLI compuesto",
                       "Densidad comida saludable",
                       "Densidad deporte",

@@ -1,7 +1,9 @@
 ---
 title: "Madrid · Healthy Living Index"
 subtitle: "Análisis espacial de la habitabilidad saludable y la regla 3-30-300"
-author: "Miguel Ferreiro García"
+author:
+  - name: "Miguel Ferreiro García"
+    url: https://miguelferre.github.io/
 date: today
 date-format: "MMMM YYYY"
 lang: es
@@ -23,6 +25,9 @@ format:
     embed-resources: false
     smooth-scroll: true
     page-layout: full
+    include-in-header:
+      text: |
+        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232c7a4b' d='M16 1l13 7.5v15L16 31 3 23.5v-15z'/%3E%3C/svg%3E">
     grid:
       sidebar-width: 280px
       body-width: 1100px
@@ -65,9 +70,9 @@ barrios analizados
 correlación HLI ↔ renta (Pearson)
 :::
 ::: {.g-col-4 .text-center}
-[**9 %**]{.stat-number}
+[**6 %**]{.stat-number}
 
-mediana de barrios que cumplen las tres reglas 3-30-300
+nodos que cumplen las tres reglas 3-30-300 en el barrio mediano
 :::
 :::
 
@@ -203,7 +208,7 @@ Cada indicador se normaliza al rango [0, 1] usando rango robusto (percentiles 5�
 
 ```{r hli-mapa}
 #| label: fig-hli
-#| fig-cap: "Healthy Living Index por barrio. Aparecen rotulados los **5 barrios con mayor HLI** (verdes oscuros — Comillas, Abrantes, Pradolongo, Zofío, San Isidro) y los **5 con menor HLI** (rojos — Sol, Justicia, Universidad, Embajadores, Goya)."
+#| fig-cap: "Healthy Living Index por barrio. Aparecen rotulados los **5 barrios con mayor HLI** (en tonos naranja: Comillas, Abrantes, Chopera, Marroquina, Pacífico) y los **5 con menor HLI** (en azul oscuro: Sol, Lista, Argüelles, Cortes, Colina)."
 #| echo: false
 
 knitr::include_graphics("outputs/figures/03_hli_choropleth.png")
@@ -271,7 +276,7 @@ Hemos evaluado las tres reglas sobre **605 K nodos del callejero** de Madrid:
 
 ```{r regla-panel}
 #| label: fig-3-30-300
-#| fig-cap: "Las tres reglas y el score combinado por barrio. Madrid suspende: solo el 9 % mediano de los barrios cumple las tres a la vez."
+#| fig-cap: "Las tres reglas y el score combinado por barrio. Madrid suspende: en el barrio mediano, solo el 6 % de los nodos cumple las tres a la vez."
 #| echo: false
 
 knitr::include_graphics("outputs/figures/14_panel_3_30_300.png")
@@ -280,9 +285,9 @@ knitr::include_graphics("outputs/figures/14_panel_3_30_300.png")
 | Regla | % nodos ciudad | Mediana barrios | Mejor | Peor |
 |---|---:|---:|---|---|
 | 3 — ≥3 árboles 50 m | 64,0 % | 87,7 % | Castellana, Hellín, Lista (100 %) | El Pardo (3,1 %), Aeropuerto (5,7 %) |
-| 30 — ≥30 % canopy 250 m | 26,7 % | 12,5 % | Casa de Campo (90 %), Los Jerónimos (88 %) | Centro, Salamanca, Retiro (0 %) |
-| 300 — parque ≥1 ha ≤5 min | — | — | Comillas, Pradolongo (100 %) | Castellana, Recoletos (≤1 %) |
-| **Score combinado** | — | **9 %** | **Atalaya** 60 %, **Marroquina** 48 % | Centro, Salamanca, Retiro (0 %) |
+| 30 — ≥30 % canopy 250 m | 26,7 % | 12,5 % | Casa de Campo (90 %), Los Jerónimos (88 %) | Sol, Justicia, Goya, Castellana y otros (0 %) |
+| 300 — parque ≥1 ha ≤5 min | — | 34,2 % | Horcajo (89 %), Pavones (75 %) | Chopera, Castellana, Gaztambide, Valderrivas (0 %) |
+| **Score combinado** | — | **6 %** | **Atalaya** 60 %, **Marroquina** 48 % | 40 barrios (0 %) |
 
 ::: {.callout-tip}
 **Tensión Salamanca.** Castellana, Goya y Lista alcanzan el **100 %** en regla 3 (alineaciones viarias densas de árboles inventariados) pero **0 %** en regla 30: los árboles individuales de viario no llegan al 30 % de cubierta continua según ESA WorldCover. El estándar 3-30-300 está diseñado precisamente para detectar esta diferencia entre "hay árboles" y "hay barrio verde".

@@ -253,9 +253,9 @@ attrib_maptiler <- basemap_attribution()
 
 mapa <- leaflet(options = leafletOptions(zoomControl = TRUE,
                                           minZoom = 10, maxZoom = 16)) |>
-  addTiles(urlTemplate = basemap_tiles("positron"),
+  addTiles(urlTemplate = basemap_tiles("gris"),
             attribution = attrib_maptiler,
-            group = "CartoDB Positron") |>
+            group = "IGN gris") |>
   addPolygons(
     data = hli_geo, fillColor = pal_hli(hli_geo$HLI), fillOpacity = 0.85,
     color = "white", weight = 0.5, opacity = 0.9,
@@ -305,7 +305,7 @@ mapa <- leaflet(options = leafletOptions(zoomControl = TRUE,
              title = "HLI residual", opacity = 1, bins = 5,
              group = "HLI residual (vs. renta)") |>
   addLayersControl(
-    baseGroups = "CartoDB Positron",
+    baseGroups = "IGN gris",
     overlayGroups = c("HLI", "Renta neta / persona",
                       "HLI residual (vs. renta)", "Distritos"),
     options = layersControlOptions(collapsed = FALSE)

@@ -158,9 +158,9 @@ mk_layer <- function(map, valor, pal, group) {
 
 mapa <- leaflet(options = leafletOptions(zoomControl = TRUE,
                                           minZoom = 10, maxZoom = 16)) |>
-  addTiles(urlTemplate = basemap_tiles("positron"),
+  addTiles(urlTemplate = basemap_tiles("gris"),
             attribution = attrib_maptiler,
-            group = "CartoDB Positron") |>
+            group = "IGN gris") |>
   mk_layer(hli_geo$score_3_30_300, pal_s, "Score 3-30-300") |>
   mk_layer(hli_geo$regla_3_pct,    pal_v, "Regla 3 · árboles 50 m") |>
   mk_layer(hli_geo$regla_30_pct,   pal_v, "Regla 30 · canopy 250 m") |>
@@ -174,7 +174,7 @@ mapa <- leaflet(options = leafletOptions(zoomControl = TRUE,
              title = "% nodos cumplen la regla", opacity = 1, bins = 5,
              group = "Regla 3 · árboles 50 m") |>
   addLayersControl(
-    baseGroups = "CartoDB Positron",
+    baseGroups = "IGN gris",
     overlayGroups = c("Score 3-30-300",
                       "Regla 3 · árboles 50 m",
                       "Regla 30 · canopy 250 m",

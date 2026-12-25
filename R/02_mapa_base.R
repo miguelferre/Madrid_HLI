@@ -3,7 +3,7 @@
 #' Sirve como sanity check geográfico y como primera lámina del proyecto.
 #' Salidas:
 #'   - outputs/figures/01_distritos_barrios.png  (estático, alta resolución)
-#'   - outputs/maps/01_distritos_barrios.html    (interactivo con MapTiler)
+#'   - outputs/maps/01_distritos_barrios.html    (interactivo con mapa base del IGN)
 
 suppressPackageStartupMessages({
   library(sf)
@@ -65,14 +65,14 @@ ggsave("outputs/figures/01_distritos_barrios.png",
 
 cat("✓ Mapa estático guardado: outputs/figures/01_distritos_barrios.png\n")
 
-# --- Mapa interactivo: leaflet con tile MapTiler -------------------------------
+# --- Mapa interactivo: leaflet con tile del IGN -------------------------------
 
 # Reproyectar a WGS84 para leaflet
 distritos_geo <- st_transform(distritos, CRS_GEOGRAFICO)
 barrios_geo   <- st_transform(barrios,   CRS_GEOGRAFICO)
 municipio_geo <- st_transform(municipio, CRS_GEOGRAFICO)
 
-# Atribución MapTiler
+# Atribución del mapa base
 attrib_maptiler <- basemap_attribution()
 
 popup_barrio <- sprintf(
@@ -90,14 +90,14 @@ mapa_interactivo <- leaflet(
   options = leafletOptions(zoomControl = TRUE, minZoom = 10, maxZoom = 17)
 ) |>
   addTiles(
-    urlTemplate = basemap_tiles("positron"),
+    urlTemplate = basemap_tiles("gris"),
     attribution = attrib_maptiler,
-    group = "CartoDB Positron"
+    group = "IGN gris"
   ) |>
   addTiles(
-    urlTemplate = basemap_tiles("voyager"),
+    urlTemplate = basemap_tiles("color"),
     attribution = attrib_maptiler,
-    group = "CartoDB Voyager"
+    group = "IGN color"
   ) |>
   addPolygons(
     data = barrios_geo,
@@ -127,7 +127,7 @@ mapa_interactivo <- leaflet(
     group = "Término municipal"
   ) |>
   addLayersControl(
-    baseGroups = c("CartoDB Positron", "CartoDB Voyager"),
+    baseGroups = c("IGN gris", "IGN color"),
     overlayGroups = c("Barrios", "Distritos", "Término municipal"),
     options = layersControlOptions(collapsed = FALSE)
   ) |>

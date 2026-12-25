@@ -12,29 +12,35 @@ MADRID_BBOX <- c(xmin = -3.89, ymin = 40.31, xmax = -3.52, ymax = 40.56)
 #' Devuelve la URL de un proveedor público de tiles SIN api key.
 #'
 #' Decisión: los HTML interactivos publicados en GitHub Pages NO deben
-#' incluir API keys personales (la key MapTiler quedaría expuesta en
-#' cleartext en cada `urlTemplate`). Por defecto usamos los tiles
-#' gratuitos de CartoDB / Stadia Maps que no requieren autenticación.
-#' Si en local prefieres usar MapTiler, ponla en `.Renviron` y configura
-#' explícitamente `addTiles(urlTemplate = maptiler_tiles_local(...))`.
-basemap_tiles <- function(style = "positron") {
-  switch(style,
-    positron = "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-    voyager  = "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
-    dark     = "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-    "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+#' incluir API keys personales (la key quedaría expuesta en cleartext en
+#' cada `urlTemplate`). Se usa el Mapa Base de España del IGN (WMTS), sin
+#' registro ni clave. Licencia CC BY 4.0 scne.es, con reconocimiento visible
+#' en el mapa (GetCapabilities, <AccessConstraints>, consultado 2026-12-25).
+#' Hasta 2026-12 se usaba CARTO, que pasó a servir la tesela
+#' "API KEY REQUIRED" a las peticiones sin clave.
+basemap_tiles <- function(style = "gris") {
+  capa <- switch(style,
+    gris  = "IGNBase-gris",
+    color = "IGNBaseTodo",
+    "IGNBase-gris"
+  )
+  paste0(
+    "https://www.ign.es/wmts/ign-base?layer=", capa,
+    "&style=default&tilematrixset=GoogleMapsCompatible",
+    "&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image/jpeg",
+    "&TileMatrix={z}&TileCol={x}&TileRow={y}"
   )
 }
 
 basemap_attribution <- function() {
   paste0(
-    '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> ',
-    'contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    'Mapa base: <a href="https://www.scne.es/">CC BY 4.0 scne.es</a> | ',
+    'Datos: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   )
 }
 
 # Compatibilidad con scripts antiguos: alias que NO mete API key.
-maptiler_tiles <- function(style = "streets-v2") basemap_tiles("positron")
+maptiler_tiles <- function(style = "streets-v2") basemap_tiles("gris")
 maptiler_key   <- function() ""
 
 #' Configura pandoc apuntando al binario embebido en Quarto.

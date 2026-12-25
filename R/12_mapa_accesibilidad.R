@@ -151,9 +151,9 @@ mk_acc_layer <- function(map, valor, group) {
 
 mapa <- leaflet(options = leafletOptions(zoomControl = TRUE,
                                           minZoom = 10, maxZoom = 16)) |>
-  addTiles(urlTemplate = basemap_tiles("positron"),
+  addTiles(urlTemplate = basemap_tiles("gris"),
             attribution = attrib_maptiler,
-            group = "CartoDB Positron") |>
+            group = "IGN gris") |>
   mk_acc_layer(hli_geo$acc_5min,  "Acceso 5 min")  |>
   mk_acc_layer(hli_geo$acc_10min, "Acceso 10 min") |>
   mk_acc_layer(hli_geo$acc_15min, "Acceso 15 min") |>
@@ -178,7 +178,7 @@ mapa <- leaflet(options = leafletOptions(zoomControl = TRUE,
   addLegend(position = "bottomright", pal = pal_acc, values = c(0, 100),
              title = "% nodos accesibles", opacity = 1, bins = 5) |>
   addLayersControl(
-    baseGroups = "CartoDB Positron",
+    baseGroups = "IGN gris",
     overlayGroups = c("Acceso 5 min", "Acceso 10 min", "Acceso 15 min",
                       "Parques ≥ 1 ha", "Nodos sin parque a 15 min", "Distritos"),
     options = layersControlOptions(collapsed = FALSE)

@@ -81,3 +81,25 @@ pre.sourceCode {
 #TOC {
   font-size: 0.92rem;
 }
+
+// Móvil: tarjetas de cifras a ancho completo y tablas con desplazamiento propio,
+// para que la página no se maquete a 700 px en una pantalla de 390.
+@media (max-width: 767.98px) {
+  .grid .g-col-4.text-center,
+  .grid .g-col-6 {
+    grid-column: 1 / -1;
+  }
+  .grid {
+    row-gap: 0.8rem;
+  }
+  main table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  main,
+  main p,
+  main li {
+    overflow-wrap: break-word;
+  }
+}
