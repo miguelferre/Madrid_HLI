@@ -199,7 +199,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><strong>Acceso a alimentación saludable</strong> (fruterías, mercados, tiendas especializadas).</li>
 <li><strong>Acceso a actividad física</strong> (gimnasios, instalaciones deportivas).</li>
-<li><strong>Cercanía a espacios verdes</strong> (parques mayores de 1 ha).</li>
+<li><strong>Espacios verdes</strong> (cubierta de parques de 0,1 ha o más; la accesibilidad usa parques de 1 ha o más).</li>
 <li><strong>Penetración de comida rápida</strong> como factor inverso.</li>
 <li><strong>Cubierta arbórea</strong> y proximidad a verde urbano (regla 3-30-300).</li>
 <li><strong>Equidad</strong>: ¿se distribuye el índice de forma justa respecto a la renta?</li>
@@ -218,8 +218,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  B --&gt; F[KDE proyectado&lt;br/&gt;EPSG:25830]</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  B --&gt; G[Isócronas peatonales&lt;br/&gt;dodgr]</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  B --&gt; R[Regla 3-30-300&lt;br/&gt;raster + focal]</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  F --&gt; H[HLI v1&lt;br/&gt;por barrio]</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  G --&gt; H</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  B --&gt; H[HLI v1&lt;br/&gt;por barrio]</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  G --&gt; R</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  R --&gt; S[Score 3-30-300&lt;br/&gt;por barrio]</span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  H --&gt; I[Cruce con renta&lt;br/&gt;+ scatter equidad]</span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  S --&gt; I</span>
@@ -238,8 +238,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   B --&gt; F[KDE proyectado&lt;br/&gt;EPSG:25830]
   B --&gt; G[Isócronas peatonales&lt;br/&gt;dodgr]
   B --&gt; R[Regla 3-30-300&lt;br/&gt;raster + focal]
-  F --&gt; H[HLI v1&lt;br/&gt;por barrio]
-  G --&gt; H
+  B --&gt; H[HLI v1&lt;br/&gt;por barrio]
+  G --&gt; R
   R --&gt; S[Score 3-30-300&lt;br/&gt;por barrio]
   H --&gt; I[Cruce con renta&lt;br/&gt;+ scatter equidad]
   S --&gt; I
@@ -314,7 +314,7 @@ Figura&nbsp;2: Madrid municipio: 21 distritos y 131 barrios. Fuente: Ayuntamient
 <tbody>
 <tr class="odd">
 <td>Comida saludable</td>
-<td><code>shop=greengrocer/health_food/herbalist/deli/farm</code>, <code>amenity=marketplace</code></td>
+<td><code>shop=greengrocer/health_food/farm</code>, <code>amenity=marketplace</code></td>
 <td style="text-align: right;"><strong>555</strong></td>
 </tr>
 <tr class="even">
@@ -329,7 +329,7 @@ Figura&nbsp;2: Madrid municipio: 21 distritos y 131 barrios. Fuente: Ayuntamient
 </tr>
 <tr class="even">
 <td>Espacios verdes</td>
-<td><code>leisure=park</code> (≥ 1 ha) + Casa de Campo manualmente</td>
+<td><code>leisure=park</code> (≥ 0,1 ha) + Casa de Campo manualmente</td>
 <td style="text-align: right;"><strong>1.702</strong> polígonos · 6.233 ha</td>
 </tr>
 <tr class="odd">
@@ -402,7 +402,7 @@ Figura&nbsp;4: Accesibilidad peatonal a parques ≥ 1 ha. Cuanto más oscuro, m�
 </div>
 </div>
 </div>
-<p>El patrón es <strong>inverso al esperado</strong>, aunque débil: a más renta, algo menos de acceso a un parque grande a 5 min (Pearson −0,24). Comillas (Carabanchel) cumple la regla 300 m en el <strong>100 %</strong> de sus nodos a 15 min; Castellana (Salamanca) solo en el <strong>47 %</strong>.</p>
+<p>El patrón es <strong>inverso al esperado</strong>, aunque débil: a más renta, algo menos de acceso a un parque grande a 5 min (Pearson −0,24). A 15 min andando, Comillas (Carabanchel) llega a un parque ≥ 1 ha desde el <strong>100 %</strong> de sus nodos; Castellana (Salamanca), solo desde el <strong>47 %</strong>.</p>
 </section>
 </section>
 <section id="sec-hli" class="level1">
@@ -442,7 +442,7 @@ Figura&nbsp;5: Healthy Living Index por barrio. Aparecen rotulados los <strong>5
 <img src="outputs/figures/05_hli_vs_renta.png" class="img-fluid figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-equidad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;6: HLI frente a renta neta por persona (€/año, INE ADRH 2023). Cada punto es un barrio. Línea de regresión en rojo.
+Figura&nbsp;6: HLI frente a renta neta por persona (€/año, INE ADRH 2023). Cada punto es un barrio. Línea de regresión en gris.
 </figcaption>
 </figure>
 </div>
@@ -473,10 +473,10 @@ Figura&nbsp;6: HLI frente a renta neta por persona (€/año, INE ADRH 2023). Ca
 </table>
 <p>Algunos barrios concretos para anclar la lectura:</p>
 <ul>
-<li><strong>Renta alta · alto HLI:</strong> Cuatro Caminos, Berruguete, Pacífico, Imperial.</li>
+<li><strong>Renta alta · alto HLI:</strong> Chopera, Marroquina, Pacífico, Imperial.</li>
 <li><strong>Renta alta · bajo HLI:</strong> Valdemarín, Recoletos, Fuentelarreina, El Viso, Castellana.</li>
-<li><strong>Renta baja · alto HLI:</strong> Comillas, Abrantes, Pradolongo, Zofío, San Isidro.</li>
-<li><strong>Renta baja · bajo HLI:</strong> El Cañaveral, Las Águilas, Aluche, San Cristóbal.</li>
+<li><strong>Renta baja · alto HLI:</strong> Comillas, Abrantes, San Isidro, Valdebernardo, Zofío.</li>
+<li><strong>Renta baja · bajo HLI:</strong> Canillejas, Valderrivas, Campamento, San Cristóbal.</li>
 <li><strong>Caso extremo:</strong> Sol — HLI 0,12, 123 fast food/km², 0 % cubierta verde, renta media.</li>
 </ul>
 </section>
@@ -581,7 +581,7 @@ Tip
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Tensión Salamanca.</strong> Castellana, Goya y Lista alcanzan el <strong>100 %</strong> en regla 3 (alineaciones viarias densas de árboles inventariados) pero <strong>0 %</strong> en regla 30: los árboles individuales de viario no llegan al 30 % de cubierta continua según ESA WorldCover. El estándar 3-30-300 está diseñado precisamente para detectar esta diferencia entre “hay árboles” y “hay barrio verde”.</p>
+<p><strong>Tensión Salamanca.</strong> Castellana, Goya y Lista superan el <strong>98 %</strong> en regla 3 (alineaciones viarias densas de árboles inventariados) pero <strong>0 %</strong> en regla 30: los árboles individuales de viario no llegan al 30 % de cubierta continua según ESA WorldCover. El estándar 3-30-300 está diseñado precisamente para detectar esta diferencia entre “hay árboles” y “hay barrio verde”.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -1284,7 +1284,7 @@ loaded via a namespace (and not attached):
 <span id="cb5-88"><a href="#cb5-88" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-89"><a href="#cb5-89" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Acceso a alimentación saludable** (fruterías, mercados, tiendas especializadas).</span>
 <span id="cb5-90"><a href="#cb5-90" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Acceso a actividad física** (gimnasios, instalaciones deportivas).</span>
-<span id="cb5-91"><a href="#cb5-91" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Cercanía a espacios verdes** (parques mayores de 1 ha).</span>
+<span id="cb5-91"><a href="#cb5-91" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Espacios verdes** (cubierta de parques de 0,1 ha o más; la accesibilidad usa parques de 1 ha o más).</span>
 <span id="cb5-92"><a href="#cb5-92" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Penetración de comida rápida** como factor inverso.</span>
 <span id="cb5-93"><a href="#cb5-93" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Cubierta arbórea** y proximidad a verde urbano (regla 3-30-300).</span>
 <span id="cb5-94"><a href="#cb5-94" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Equidad**: ¿se distribuye el índice de forma justa respecto a la renta?</span>
@@ -1303,8 +1303,8 @@ loaded via a namespace (and not attached):
 <span id="cb5-109"><a href="#cb5-109" aria-hidden="true" tabindex="-1"></a>  B --&gt; F[KDE proyectado&lt;br/&gt;EPSG:<span class="dv">25830</span>]</span>
 <span id="cb5-110"><a href="#cb5-110" aria-hidden="true" tabindex="-1"></a>  B --&gt; G[Isócronas peatonales&lt;br/&gt;dodgr]</span>
 <span id="cb5-111"><a href="#cb5-111" aria-hidden="true" tabindex="-1"></a>  B --&gt; R[Regla <span class="dv">3-30-300</span>&lt;br/&gt;raster + focal]</span>
-<span id="cb5-112"><a href="#cb5-112" aria-hidden="true" tabindex="-1"></a>  F --&gt; H[HLI v1&lt;br/&gt;por barrio]</span>
-<span id="cb5-113"><a href="#cb5-113" aria-hidden="true" tabindex="-1"></a>  G --&gt; H</span>
+<span id="cb5-112"><a href="#cb5-112" aria-hidden="true" tabindex="-1"></a>  B --&gt; H[HLI v1&lt;br/&gt;por barrio]</span>
+<span id="cb5-113"><a href="#cb5-113" aria-hidden="true" tabindex="-1"></a>  G --&gt; R</span>
 <span id="cb5-114"><a href="#cb5-114" aria-hidden="true" tabindex="-1"></a>  R --&gt; S[Score <span class="dv">3-30-300</span>&lt;br/&gt;por barrio]</span>
 <span id="cb5-115"><a href="#cb5-115" aria-hidden="true" tabindex="-1"></a>  H --&gt; I[Cruce con renta&lt;br/&gt;+ scatter equidad]</span>
 <span id="cb5-116"><a href="#cb5-116" aria-hidden="true" tabindex="-1"></a>  S --&gt; I</span>
@@ -1345,10 +1345,10 @@ loaded via a namespace (and not attached):
 <span id="cb5-151"><a href="#cb5-151" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-152"><a href="#cb5-152" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Capa <span class="pp">|</span> Tags / fuente <span class="pp">|</span> Total <span class="pp">|</span></span>
 <span id="cb5-153"><a href="#cb5-153" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---:|</span></span>
-<span id="cb5-154"><a href="#cb5-154" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Comida saludable <span class="pp">|</span> <span class="in">`shop=greengrocer/health_food/herbalist/deli/farm`</span>, <span class="in">`amenity=marketplace`</span> <span class="pp">|</span> **555** <span class="pp">|</span></span>
+<span id="cb5-154"><a href="#cb5-154" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Comida saludable <span class="pp">|</span> <span class="in">`shop=greengrocer/health_food/farm`</span>, <span class="in">`amenity=marketplace`</span> <span class="pp">|</span> **555** <span class="pp">|</span></span>
 <span id="cb5-155"><a href="#cb5-155" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Actividad física <span class="pp">|</span> <span class="in">`leisure=fitness_centre/fitness_station/sports_centre`</span> <span class="pp">|</span> **958** <span class="pp">|</span></span>
 <span id="cb5-156"><a href="#cb5-156" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Comida rápida <span class="pp">|</span> <span class="in">`amenity=fast_food`</span> <span class="pp">|</span> **1.073** <span class="pp">|</span></span>
-<span id="cb5-157"><a href="#cb5-157" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Espacios verdes <span class="pp">|</span> <span class="in">`leisure=park`</span> (≥ 1 ha) + Casa de Campo manualmente <span class="pp">|</span> **1.702** polígonos · 6.233 ha <span class="pp">|</span></span>
+<span id="cb5-157"><a href="#cb5-157" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Espacios verdes <span class="pp">|</span> <span class="in">`leisure=park`</span> (≥ 0,1 ha) + Casa de Campo manualmente <span class="pp">|</span> **1.702** polígonos · 6.233 ha <span class="pp">|</span></span>
 <span id="cb5-158"><a href="#cb5-158" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Arbolado urbano <span class="pp">|</span> datos.madrid.es · dataset 300761 (alineación + zonas verdes) <span class="pp">|</span> **793 K** árboles <span class="pp">|</span></span>
 <span id="cb5-159"><a href="#cb5-159" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Cubierta arbórea <span class="pp">|</span> ESA WorldCover 2021 v200 (10 m, clase Tree cover) <span class="pp">|</span> tile N39W006 <span class="pp">|</span></span>
 <span id="cb5-160"><a href="#cb5-160" aria-hidden="true" tabindex="-1"></a></span>
@@ -1388,7 +1388,7 @@ loaded via a namespace (and not attached):
 <span id="cb5-194"><a href="#cb5-194" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">include_graphics</span>(<span class="st">"outputs/figures/09_panel_accesibilidad.png"</span>)</span>
 <span id="cb5-195"><a href="#cb5-195" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb5-196"><a href="#cb5-196" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-197"><a href="#cb5-197" aria-hidden="true" tabindex="-1"></a>El patrón es **inverso al esperado**, aunque débil: a más renta, algo menos de acceso a un parque grande a 5 min (Pearson −0,24). Comillas (Carabanchel) cumple la regla 300 m en el **100 %** de sus nodos a 15 min; Castellana (Salamanca) solo en el **47 %**.</span>
+<span id="cb5-197"><a href="#cb5-197" aria-hidden="true" tabindex="-1"></a>El patrón es **inverso al esperado**, aunque débil: a más renta, algo menos de acceso a un parque grande a 5 min (Pearson −0,24). A 15 min andando, Comillas (Carabanchel) llega a un parque ≥ 1 ha desde el **100 %** de sus nodos; Castellana (Salamanca), solo desde el **47 %**.</span>
 <span id="cb5-198"><a href="#cb5-198" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-199"><a href="#cb5-199" aria-hidden="true" tabindex="-1"></a><span class="fu"># 4 · Healthy Living Index {#sec-hli}</span></span>
 <span id="cb5-200"><a href="#cb5-200" aria-hidden="true" tabindex="-1"></a></span>
@@ -1416,7 +1416,7 @@ loaded via a namespace (and not attached):
 <span id="cb5-222"><a href="#cb5-222" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-223"><a href="#cb5-223" aria-hidden="true" tabindex="-1"></a><span class="in">```{r hli-renta}</span></span>
 <span id="cb5-224"><a href="#cb5-224" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-equidad</span></span>
-<span id="cb5-225"><a href="#cb5-225" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "HLI frente a renta neta por persona (€/año, INE ADRH 2023). Cada punto es un barrio. Línea de regresión en rojo."</span></span>
+<span id="cb5-225"><a href="#cb5-225" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "HLI frente a renta neta por persona (€/año, INE ADRH 2023). Cada punto es un barrio. Línea de regresión en gris."</span></span>
 <span id="cb5-226"><a href="#cb5-226" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
 <span id="cb5-227"><a href="#cb5-227" aria-hidden="true" tabindex="-1"></a><span class="co">#| out-width: "100%"</span></span>
 <span id="cb5-228"><a href="#cb5-228" aria-hidden="true" tabindex="-1"></a></span>
@@ -1434,10 +1434,10 @@ loaded via a namespace (and not attached):
 <span id="cb5-240"><a href="#cb5-240" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-241"><a href="#cb5-241" aria-hidden="true" tabindex="-1"></a>Algunos barrios concretos para anclar la lectura:</span>
 <span id="cb5-242"><a href="#cb5-242" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-243"><a href="#cb5-243" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Renta alta · alto HLI:** Cuatro Caminos, Berruguete, Pacífico, Imperial.</span>
+<span id="cb5-243"><a href="#cb5-243" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Renta alta · alto HLI:** Chopera, Marroquina, Pacífico, Imperial.</span>
 <span id="cb5-244"><a href="#cb5-244" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Renta alta · bajo HLI:** Valdemarín, Recoletos, Fuentelarreina, El Viso, Castellana.</span>
-<span id="cb5-245"><a href="#cb5-245" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Renta baja · alto HLI:** Comillas, Abrantes, Pradolongo, Zofío, San Isidro.</span>
-<span id="cb5-246"><a href="#cb5-246" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Renta baja · bajo HLI:** El Cañaveral, Las Águilas, Aluche, San Cristóbal.</span>
+<span id="cb5-245"><a href="#cb5-245" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Renta baja · alto HLI:** Comillas, Abrantes, San Isidro, Valdebernardo, Zofío.</span>
+<span id="cb5-246"><a href="#cb5-246" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Renta baja · bajo HLI:** Canillejas, Valderrivas, Campamento, San Cristóbal.</span>
 <span id="cb5-247"><a href="#cb5-247" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Caso extremo:** Sol — HLI 0,12, 123 fast food/km², 0 % cubierta verde, renta media.</span>
 <span id="cb5-248"><a href="#cb5-248" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-249"><a href="#cb5-249" aria-hidden="true" tabindex="-1"></a><span class="fu"># 5 · La regla 3-30-300 {#sec-regla}</span></span>
@@ -1489,7 +1489,7 @@ loaded via a namespace (and not attached):
 <span id="cb5-295"><a href="#cb5-295" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Score combinado** | — | **6&nbsp;%** | **Atalaya** 60&nbsp;%, **Marroquina** 48&nbsp;% <span class="pp">|</span> 40 barrios (0&nbsp;%) <span class="pp">|</span></span>
 <span id="cb5-296"><a href="#cb5-296" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-297"><a href="#cb5-297" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
-<span id="cb5-298"><a href="#cb5-298" aria-hidden="true" tabindex="-1"></a>**Tensión Salamanca.** Castellana, Goya y Lista alcanzan el **100 %** en regla 3 (alineaciones viarias densas de árboles inventariados) pero **0 %** en regla 30: los árboles individuales de viario no llegan al 30 % de cubierta continua según ESA WorldCover. El estándar 3-30-300 está diseñado precisamente para detectar esta diferencia entre "hay árboles" y "hay barrio verde".</span>
+<span id="cb5-298"><a href="#cb5-298" aria-hidden="true" tabindex="-1"></a>**Tensión Salamanca.** Castellana, Goya y Lista superan el **98 %** en regla 3 (alineaciones viarias densas de árboles inventariados) pero **0 %** en regla 30: los árboles individuales de viario no llegan al 30 % de cubierta continua según ESA WorldCover. El estándar 3-30-300 está diseñado precisamente para detectar esta diferencia entre "hay árboles" y "hay barrio verde".</span>
 <span id="cb5-299"><a href="#cb5-299" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb5-300"><a href="#cb5-300" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-301"><a href="#cb5-301" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>

@@ -123,7 +123,7 @@ scatter <- ggplot(df, aes(renta_neta_persona, HLI)) +
     "bajo HLI · renta baja" = "#842029"
   )) +
   labs(
-    title    = "El HLI no compra con dinero",
+    title    = "El HLI no se compra con dinero",
     subtitle = sprintf(
       "Correlación Pearson: %.2f · Spearman: %.2f · n = %d barrios.\nLa relación es débil. Por distrito, Carabanchel y Retiro quedan arriba.",
       cor(df$HLI, df$renta_neta_persona),

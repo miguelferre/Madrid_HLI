@@ -88,7 +88,7 @@ Cuantificar, a nivel de barrio, la facilidad para llevar un estilo de vida salud
 
 - **Acceso a alimentación saludable** (fruterías, mercados, tiendas especializadas).
 - **Acceso a actividad física** (gimnasios, instalaciones deportivas).
-- **Cercanía a espacios verdes** (parques mayores de 1 ha).
+- **Espacios verdes** (cubierta de parques de 0,1 ha o más; la accesibilidad usa parques de 1 ha o más).
 - **Penetración de comida rápida** como factor inverso.
 - **Cubierta arbórea** y proximidad a verde urbano (regla 3-30-300).
 - **Equidad**: ¿se distribuye el índice de forma justa respecto a la renta?
@@ -107,8 +107,8 @@ flowchart LR
   B --> F[KDE proyectado<br/>EPSG:25830]
   B --> G[Isócronas peatonales<br/>dodgr]
   B --> R[Regla 3-30-300<br/>raster + focal]
-  F --> H[HLI v1<br/>por barrio]
-  G --> H
+  B --> H[HLI v1<br/>por barrio]
+  G --> R
   R --> S[Score 3-30-300<br/>por barrio]
   H --> I[Cruce con renta<br/>+ scatter equidad]
   S --> I
@@ -149,10 +149,10 @@ Cuatro capas de equipamientos / espacios verdes desde **OpenStreetMap** (Overpas
 
 | Capa | Tags / fuente | Total |
 |---|---|---:|
-| Comida saludable | `shop=greengrocer/health_food/herbalist/deli/farm`, `amenity=marketplace` | **555** |
+| Comida saludable | `shop=greengrocer/health_food/farm`, `amenity=marketplace` | **555** |
 | Actividad física | `leisure=fitness_centre/fitness_station/sports_centre` | **958** |
 | Comida rápida | `amenity=fast_food` | **1.073** |
-| Espacios verdes | `leisure=park` (≥ 1 ha) + Casa de Campo manualmente | **1.702** polígonos · 6.233 ha |
+| Espacios verdes | `leisure=park` (≥ 0,1 ha) + Casa de Campo manualmente | **1.702** polígonos · 6.233 ha |
 | Arbolado urbano | datos.madrid.es · dataset 300761 (alineación + zonas verdes) | **793 K** árboles |
 | Cubierta arbórea | ESA WorldCover 2021 v200 (10 m, clase Tree cover) | tile N39W006 |
 
@@ -192,7 +192,7 @@ Sobre la red de calles del extracto Geofabrik (152 K segmentos, 605 K vértices)
 knitr::include_graphics("outputs/figures/09_panel_accesibilidad.png")
 ```
 
-El patrón es **inverso al esperado**, aunque débil: a más renta, algo menos de acceso a un parque grande a 5 min (Pearson −0,24). Comillas (Carabanchel) cumple la regla 300 m en el **100 %** de sus nodos a 15 min; Castellana (Salamanca) solo en el **47 %**.
+El patrón es **inverso al esperado**, aunque débil: a más renta, algo menos de acceso a un parque grande a 5 min (Pearson −0,24). A 15 min andando, Comillas (Carabanchel) llega a un parque ≥ 1 ha desde el **100 %** de sus nodos; Castellana (Salamanca), solo desde el **47 %**.
 
 # 4 · Healthy Living Index {#sec-hli}
 
@@ -220,7 +220,7 @@ knitr::include_graphics("outputs/figures/03_hli_choropleth.png")
 
 ```{r hli-renta}
 #| label: fig-equidad
-#| fig-cap: "HLI frente a renta neta por persona (€/año, INE ADRH 2023). Cada punto es un barrio. Línea de regresión en rojo."
+#| fig-cap: "HLI frente a renta neta por persona (€/año, INE ADRH 2023). Cada punto es un barrio. Línea de regresión en gris."
 #| echo: false
 #| out-width: "100%"
 
@@ -238,10 +238,10 @@ Cruzando los 131 barrios por cuadrantes (HLI por encima/debajo de la mediana, re
 
 Algunos barrios concretos para anclar la lectura:
 
-- **Renta alta · alto HLI:** Cuatro Caminos, Berruguete, Pacífico, Imperial.
+- **Renta alta · alto HLI:** Chopera, Marroquina, Pacífico, Imperial.
 - **Renta alta · bajo HLI:** Valdemarín, Recoletos, Fuentelarreina, El Viso, Castellana.
-- **Renta baja · alto HLI:** Comillas, Abrantes, Pradolongo, Zofío, San Isidro.
-- **Renta baja · bajo HLI:** El Cañaveral, Las Águilas, Aluche, San Cristóbal.
+- **Renta baja · alto HLI:** Comillas, Abrantes, San Isidro, Valdebernardo, Zofío.
+- **Renta baja · bajo HLI:** Canillejas, Valderrivas, Campamento, San Cristóbal.
 - **Caso extremo:** Sol — HLI 0,12, 123 fast food/km², 0 % cubierta verde, renta media.
 
 # 5 · La regla 3-30-300 {#sec-regla}
@@ -293,7 +293,7 @@ knitr::include_graphics("outputs/figures/14_panel_3_30_300.png")
 | **Score combinado** | — | **6 %** | **Atalaya** 60 %, **Marroquina** 48 % | 40 barrios (0 %) |
 
 ::: {.callout-tip}
-**Tensión Salamanca.** Castellana, Goya y Lista alcanzan el **100 %** en regla 3 (alineaciones viarias densas de árboles inventariados) pero **0 %** en regla 30: los árboles individuales de viario no llegan al 30 % de cubierta continua según ESA WorldCover. El estándar 3-30-300 está diseñado precisamente para detectar esta diferencia entre "hay árboles" y "hay barrio verde".
+**Tensión Salamanca.** Castellana, Goya y Lista superan el **98 %** en regla 3 (alineaciones viarias densas de árboles inventariados) pero **0 %** en regla 30: los árboles individuales de viario no llegan al 30 % de cubierta continua según ESA WorldCover. El estándar 3-30-300 está diseñado precisamente para detectar esta diferencia entre "hay árboles" y "hay barrio verde".
 :::
 
 ::: {.callout-note}

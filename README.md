@@ -25,7 +25,7 @@ El **HLI correlaciona negativamente con la renta** en Madrid (Pearson −0,26; S
 | **renta alta** | 30 barrios | 36 barrios — *trampas* |
 | **renta baja** | 36 barrios — *gangas* | 29 barrios |
 
-- *Top "gangas":* Comillas, Abrantes, Pradolongo, Zofío, San Isidro
+- *Top "gangas":* Comillas, Abrantes, San Isidro, Valdebernardo, Zofío
 - *Top "trampas":* Valdemarín, Recoletos, Fuentelarreina, El Viso, Castellana
 - *Caso extremo:* Sol — HLI 0,12, 123 fast food/km², 0% cubierta verde
 
@@ -34,8 +34,8 @@ El **HLI correlaciona negativamente con la renta** en Madrid (Pearson −0,26; S
 Al evaluar la **regla 3-30-300** sobre los 605 K nodos del callejero, Madrid suspende: en el barrio mediano, **solo el 6 %** de los nodos del callejero cumple las tres reglas a la vez. La descomposición es reveladora:
 
 - **Regla 3** (≥ 3 árboles a 50 m) → 64 % a nivel ciudad. Se cumple casi en todas partes salvo Casa de Campo, Aeropuerto y El Pardo (zonas no urbanizadas con bosque no inventariado individualmente).
-- **Regla 30** (≥ 30 % canopy en 250 m) → solo 27 % de los nodos. **Toda Salamanca, Centro y Retiro caen a 0 %** porque los árboles viario de alineación, aunque numerosos, no llegan al 30 % de cubierta continua.
-- **Regla 300** (parque ≥ 1 ha a 5 min) → mismo signo que el HLI: a más renta, algo menos de acceso a parques grandes (ρ con renta = −0,24).
+- **Regla 30** (≥ 30 % canopy en 250 m) → solo 27 % de los nodos. **9 de los 18 barrios de Salamanca, Centro y Retiro quedan por debajo del 1 %** porque los árboles de alineación, aunque numerosos, no llegan al 30 % de cubierta continua.
+- **Regla 300** (parque ≥ 1 ha a 5 min) → mismo signo que el HLI: a más renta, algo menos de acceso a parques grandes (Pearson con renta = −0,24).
 
 El **score combinado** borra la correlación con renta (Pearson −0,04 vs −0,26 del HLI v1): cada componente capta una dimensión distinta y se compensan. Top barrios 3-30-300: **Atalaya** (Ciudad Lineal) 60 %, **Marroquina** (Moratalaz) 48 %, **Vinateros** 39 %.
 
