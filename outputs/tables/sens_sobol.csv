@@ -1,0 +1,13 @@
+"output","factor","first_order","total"
+"rank of each neighbourhood","weights",0.229091914690029,0.302810834987266
+"rank of each neighbourhood","normalisation",0.0735972977750882,0.179113427195773
+"rank of each neighbourhood","aggregation",0.176037083628209,0.320442290517195
+"rank of each neighbourhood","park indicator",0.201780487281799,0.261218485315258
+"rank of each neighbourhood","sports indicator",0.0571916863563675,0.0785643527330043
+"rank of each neighbourhood","density denominator",0.0693120234033832,0.105643663900344
+"income correlation","weights",0.349375457783891,0.384856411121249
+"income correlation","normalisation",0.186081514633369,0.333677053504679
+"income correlation","aggregation",0.126070933996965,0.317892540571961
+"income correlation","park indicator",0.00315201633492364,0.0725917831288818
+"income correlation","sports indicator",0.105222920856324,0.135722311129583
+"income correlation","density denominator",0.00352770890364201,0.0367604034705152
